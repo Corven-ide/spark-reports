@@ -55,7 +55,7 @@ Status as of 14 Dec 2026.
 
 | Feedback | Status |
 |---|---|
-| Wallet connection fails when Corven is installed as an app (PWA or desktop), so users go back to the browser to sign and deploy | Being investigated, together with a JoyID signing rejection reported by the committee |
+| Wallet connection fails when Corven is installed as an app (PWA or desktop), so users go back to the browser to sign and deploy | Being investigated. Separately, a JoyID sign-in rejection reported by the committee was fixed on 14 Dec 2026: the sign-in message no longer contains a code shaped like a transaction hash |
 | An MCP server, to use Corven from VS Code and AI coding assistants | Shipped 7 Dec 2026: build, test, devnet deploy and Fiber tools for MCP clients ([plugin repo](https://github.com/Corven-ide/corven-claude-plugin)) |
 | Mainnet deployment | Not started. The IDE deploys to devnet and testnet only. Planned with network selection, explicit confirmation and a fee preview |
 
