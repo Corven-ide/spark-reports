@@ -19,7 +19,7 @@ Corven moved to a new server on 4 Dec 2026. The usage data in this folder was ex
 | `time_utc` | Time, to the minute |
 | `participant` | Anonymous label (P01–P25), numbered by first action |
 | `workspace` | Anonymous label (W01–W26) |
-| `kind` | `ACCOUNT_CREATED`, `WORKSPACE_CREATED`, `BUILD`, `TEST` (also possible, but none occurred: `DEPLOY_DEVNET`, `DEPLOY_TESTNET`, Fiber events) |
+| `kind` | `ACCOUNT_CREATED`, `WORKSPACE_CREATED`, `BUILD`, `TEST` (also possible, but none occurred: `DEPLOY_DEVNET`, `DEPLOY_TESTNET`) |
 | `guest` | `t` if the person used Corven without signing in |
 | `template` | Starting template |
 | `exit_code` | For `BUILD` / `TEST`: `0` = success |
@@ -36,7 +36,7 @@ The file has no names, emails, wallet addresses or code.
 | Ran tests | 12 |
 | Tests passed | 9 |
 | Deployed (devnet or testnet) | 0 |
-| Fiber exercises | 0 |
+| Fiber exercises | Not recorded: Fiber events have only been tracked since 7 Dec 2026 |
 
 - 52 build runs: 40 succeeded, 12 failed. Everyone who built got a successful build in the end.
 - All workspaces started from the `hello-world` template.
