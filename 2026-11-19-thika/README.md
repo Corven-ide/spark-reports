@@ -47,7 +47,17 @@ The file has no names, emails, wallet addresses or code.
 - **Deploying is where newcomers stopped.** 22 built, but nobody deployed. The one-hour slot was too short to get there, and wallet connection in the installed app (raised at the session) also blocks it.
 - **Testing was the second drop-off.** About half of those who built went on to run tests.
 - **Build errors were common but recoverable.** 12 of 52 builds failed, and every builder recovered.
-- **No surveys.** Feedback came from one-on-one conversations: wallet connection in the installed app, an MCP server, and mainnet deployment.
+- **No surveys.** Feedback came from one-on-one conversations.
+
+## Feedback and its status
+
+Status as of 14 Dec 2026.
+
+| Feedback | Status |
+|---|---|
+| Wallet connection fails when Corven is installed as an app (PWA or desktop), so users go back to the browser to sign and deploy | Being investigated, together with a JoyID signing rejection reported by the committee |
+| An MCP server, to use Corven from VS Code and AI coding assistants | Shipped 7 Dec 2026: build, test, devnet deploy and Fiber tools for MCP clients ([plugin repo](https://github.com/Corven-ide/corven-claude-plugin)) |
+| Mainnet deployment | Not started. The IDE deploys to devnet and testnet only. Planned with network selection, explicit confirmation and a fee preview |
 
 ## Changes for the next session
 
