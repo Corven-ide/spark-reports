@@ -177,11 +177,13 @@ This use came from the community, without a session, and suggests the MCP route 
 
 | Session | Format | Outcome |
 | --- | --- | --- |
-| Kisumu, October 2026 | Remote, one hour | Held as a demo. Attendance: [FILL: number, or "not recorded"] |
+| Kisumu, October 2026 | Remote, one hour, during an Umoja Verse event | Held as a demo. Attendance was not counted by Corven; Umoja Verse, which ran the event, can confirm it. |
 | Thika, 19 November 2026 | In person, one hour, MKU Innovation Hub | Held, with 38 attendees |
 | Nairobi, planned for 4 December 2026 | In person, University of Nairobi | Not held |
 
 ### Kisumu
+
+The Kisumu session was a remote demo held as part of an Umoja Verse event. Corven did not count the participants; Umoja Verse's records for the event show who attended.
 
 Participants asked for:
 
@@ -227,7 +229,7 @@ The impact page shows 13 guest workspaces created on 4 December. These are not N
 
 | Target | Result |
 | --- | --- |
-| More than 40 participants in total | 38 in Thika, plus Kisumu [FILL] |
+| More than 40 participants in total | 38 counted in Thika. Kisumu was not counted; Umoja Verse can confirm its attendance. |
 | 70% complete Lab A, deployment and debugging | Not met: 0 deployments |
 | 50% complete Lab B, Fiber | Not met: demonstration only. Fiber can now be done hands-on with the IDE panel and the templates. |
 | 80% submit the post-session survey | Not met: no surveys run |
