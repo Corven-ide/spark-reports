@@ -44,6 +44,15 @@ Each workspace uses about 3 GB of memory. That figure sets how many people one s
 | 8 | Demo video, 3–5 minutes | Partial | The Corven MCP video shows the MCP and Fiber workflow, not improvements after each session. |
 | 9 | Final completion report | Delivered | This report. |
 
+### Public repositories
+
+| Repository | Contents | Licence |
+| --- | --- | --- |
+| [Corven-ide/corven-frontend](https://github.com/Corven-ide/corven-frontend) | The browser IDE: editor, terminal, devnet, deploy and Fiber panels, and the [getting-started guide](https://github.com/Corven-ide/corven-frontend/blob/main/docs/getting-started.md) | MIT |
+| [Corven-ide/corven-claude-plugin](https://github.com/Corven-ide/corven-claude-plugin) | The Claude Code plugin for Corven's MCP server, with CKB and Fiber skills | MIT |
+| [Corven-ide/spark-reports](https://github.com/Corven-ide/spark-reports) | This report, the Thika session report and its anonymised raw data | — |
+| [Corven-ide/release-notes](https://github.com/Corven-ide/release-notes) | Dated changelog of every Corven release | — |
+
 Every change to Corven is dated in the public [release notes](https://github.com/Corven-ide/release-notes/blob/main/CHANGELOG.md). The entries for 18 and 24 December cover the public previews, the Fiber panel, the Fiber templates, the guide and the Build and Run Tests fixes.
 
 ### Fiber in the IDE
