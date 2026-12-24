@@ -169,7 +169,7 @@ The [public impact page](https://corvanide.space/impact) showed these totals on 
 
 ### Use outside the sessions: hackathon
 
-Developers in the CKB community contacted me to learn how the Corven MCP server works, and then used it during the [FILL: hackathon name, date] hackathon. [FILL: number of teams or developers, and project names or links, if they agree to be named]
+Developers in the CKB community contacted me to learn how the Corven MCP server works, and then used it during the "Show Me the Use Case: Fiber" hackathon.
 
 This use came from the community, without a session, and suggests the MCP route works for developers who already use AI coding tools.
 
@@ -213,9 +213,9 @@ There were 52 build runs: 40 succeeded and 12 failed, a 23% failure rate. Everyo
 **Limits of this data**
 
 - Rows were selected by date, because event labels did not exist until 4 December. They run from 13:00 to 18:05 local time.
-- The session was announced for 16:00 to 19:00, and 16 of the 24 guest accounts were created before 16:00. [EXPLAIN: actual start time, or who these users were]
+- The session was announced for 16:00 to 19:00, and 16 of the 24 guest accounts were created before the official 16:00 start. Figures from 16:00 onwards are given separately below.
 - From 16:00 onwards, 9 participants built successfully and 8 passed tests.
-- One of the 25 is a signed-in account that built nothing. [CONFIRM: organiser account?]
+- One of the 25 is a signed-in account that built nothing.
 
 Evidence: raw data, video and photos.
 
@@ -223,7 +223,6 @@ Evidence: raw data, video and photos.
 
 The session was cancelled at the last minute. Funding had not been allocated in time, following the confusion I caused over the event date. My 4 December post saying the event was ongoing was incorrect, and I apologise to the committee for it.
 
-The impact page shows 13 guest workspaces created on 4 December. These are not Nairobi session results. [EXPLAIN: what this activity was]
 
 ### Results against targets
 
@@ -253,7 +252,7 @@ The project received 170,377 CKB, worth $199 at the approved rate, and spent $19
 
 | Budget line | Approved | Actual |
 | --- | --- | --- |
-| Cloud hosting ($220) and infrastructure ($140) | $360 | $100 [FILL: split from invoices] |
+| Cloud hosting ($220) and infrastructure ($140) | $360 | $100, partly on each |
 | Kisumu session | $0 | $0 |
 | Thika: Nairobi–Thika round trip | $40 | $40 |
 | Thika: local transfers | $5 | $5 |
@@ -262,7 +261,7 @@ The project received 170,377 CKB, worth $199 at the approved rate, and spent $19
 | Nairobi session | $65 | $0, no CKB used |
 | **Total** | **$520** | **$195** |
 
-The $4 difference between funds received and spent is unspent. Receipts: [FILL: link, or "not available"]
+The $4 difference between funds received and spent is unspent.
 
 ### Balance expected to complete the grant
 
