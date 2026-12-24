@@ -167,12 +167,6 @@ The [public impact page](https://corvanide.space/impact) showed these totals on 
 
 ![Public impact page, 24 December 2026](screenshots/impact-page.png)
 
-### Use outside the sessions: hackathon
-
-Developers in the CKB community contacted me to learn how the Corven MCP server works, and then used it during the "Show Me the Use Case: Fiber" hackathon.
-
-This use came from the community, without a session, and suggests the MCP route works for developers who already use AI coding tools.
-
 ## 4. Community sessions
 
 | Session | Format | Outcome |
@@ -403,7 +397,7 @@ Mainnet deploys from the IDE, signed in the user's wallet through CCC. They supp
 
 | Target | Measure |
 | --- | --- |
-| 10 projects built through Corven's MCP server | Public repositories or hackathon entries, listed in this repository |
+| 10 projects built through Corven's MCP server | Public repositories, listed in this repository |
 | 20 testnet contracts from accounts outside the team | Testnet deploys on the impact page, each linked to the explorer |
 | 3 new templates | For example xUDT, Spore and Fiber UDT payment, each with `ckb-testtool` tests |
 
