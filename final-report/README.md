@@ -302,6 +302,112 @@ The $65 Nairobi line was not spent because the session did not take place. I lea
 5. Add automatic create, build, test and deploy checks after every release.
 6. Run a hands-on Fiber session using the new panel and templates.
 
+## 8. Roadmap and targets for 2027
+
+The roadmap has two parts. The first fixes the limits this report found in capacity, reliability and the learner funnel. The second adds features that no other CKB tool offers in a browser. Each target has a measure that can be checked on the public impact page, through cohort links, or on chain.
+
+### Platform targets (Q1 2027)
+
+| Target | Technical scope | Measure |
+| --- | --- | --- |
+| 25 concurrent workspaces | Horizontal scaling across several runtime hosts (the scheduler already places workspaces across servers), with memory quotas per host instead of `HOST_MAX_WORKSPACES=1`. Workspaces from a warm pool start in under 15 s. | A published load test: 25 workspaces running `make build && make test` at the same time, with no capacity errors |
+| Release gate | A synthetic end-to-end check after every deploy: create a workspace from each template, then `make build`, `make test`, a devnet deploy and a Fiber payment | A pass/fail log published for every release |
+| Warm build cache | The shared sccache backend restored, plus pre-compiled `cargo test` artefacts in the runtime image | Median time to first test result under 30 s, down from 82 s |
+| Full sign-in coverage | Google OAuth enabled, wallet connection fixed in the installed PWA, and the assistant's model provider configured | All three open issues in this report closed |
+
+### Learner targets (two sessions, January–April 2027)
+
+| Target | Measure |
+| --- | --- |
+| 60 participants across two sessions | Counted through `?cohort=<event>` sign-up links |
+| 50% of builders deploy to devnet | Cohort funnel on the impact page (Thika: 0%) |
+| 70% of builders pass tests | Cohort funnel (Thika: 41%) |
+| 40% of participants complete a Fiber payment hands-on | `FIBER_PAYMENT_SUCCEEDED` activity events per cohort |
+| 60% survey response | Surveys built into sign-up and the session close |
+
+### New features
+
+**1. Fiber network simulator** (Q1 2027)
+
+A live graph of the workspace's Fiber network: nodes as vertices, channels as edges weighted by local and remote balance. The simulator will:
+
+- animate each payment's route hop by hop, with the fee at each hop;
+- inject faults: a node going offline, a channel being drained, or a channel closing cooperatively or by force;
+- show pathfinding reroute or fail, in real time.
+
+It also adds topology presets (line, star, mesh, hub-and-spoke with an LSP) and liquidity rebalancing. The data comes from the FNN RPC (`graph_channels`, `list_channels`, `get_payment`), which the Fiber panel already uses.
+
+- *Measure:* used in the Fiber session; 40% of participants complete a multi-hop payment.
+
+**2. Guided labs with automatic checks** (Q1 2027)
+
+Step-by-step exercises inside the IDE, each backed by hidden `ckb-testtool` assertions that run in the workspace. For example:
+
+- write a lock script that checks a secp256k1 signature;
+- add a supply cap to an sUDT type script;
+- deploy behind Type ID and upgrade it.
+
+Each passed step emits a cohort-tagged activity event. Workshops then get completion rates without surveys.
+
+- *Measure:* three labs published; completion rates reported for each session.
+
+**3. Cell and transaction inspector, with a cycle profiler** (Q2 2027)
+
+- Browse live cells on the devnet by lock or type script, and decode their data with Molecule schemas.
+- Replay any transaction in `ckb-debugger` step by step, including script groups, syscalls and exit codes.
+- Profile cycle consumption per function, as a flame graph built from the debugger's RISC-V traces.
+
+This makes the cell model and cycle costs visible, which are the two concepts newcomers find hardest.
+
+- *Measure:* shipped in the IDE and used in at least one lab.
+
+**4. Verified contracts** (Q2 2027)
+
+Deterministic builds in a pinned toolchain image. Corven hashes the RISC-V binary and checks it against the `data_hash` of the deployed code cell, or the type hash for Type ID deployments. A public page then records each verified contract: its source commit, the toolchain digest, the code hash, and the deploy transaction on the explorer.
+
+This gives CKB the equivalent of source verification on block explorers, so integrators can audit scripts before they depend on them.
+
+- *Measure:* 20 verified testnet contracts from accounts outside the Corven team.
+
+**5. RGB++ and Spore testbed** (Q2 2027)
+
+A Bitcoin regtest node next to the CKB devnet, with an RGB++ indexer and helpers for BTC time locks. Developers can then:
+
+- issue and transfer RGB++ assets bound to Bitcoin UTXOs;
+- test leap operations between BTC and CKB;
+- build Spore digital objects and clusters.
+
+It comes with templates and tests for each, so the full BTC-and-CKB stack runs in one browser workspace.
+
+- *Measure:* RGB++ and Spore templates published, each with passing tests.
+
+**6. Pay-with-Fiber SDK and checkout widget** (Q3 2027)
+
+A TypeScript SDK and a drop-in web component that:
+
+- create a Fiber invoice (CKB or UDT, such as stablecoins);
+- show it as a QR code;
+- subscribe to the payment's status;
+- confirm settlement to the app's backend through a webhook.
+
+Developers test it end to end on public preview links against devnet nodes, then switch the RPC endpoint to a testnet node.
+
+- *Measure:* the SDK published on npm, plus three demo apps that take Fiber payments.
+
+**7. Mainnet deployment** (Q3 2027)
+
+Mainnet deploys from the IDE, signed in the user's wallet through CCC. They support Type ID upgrades and multisig deployer locks, and show capacity and fee estimates before anyone signs.
+
+- *Measure:* the first mainnet deployments made from Corven.
+
+### Ecosystem targets (by June 2027)
+
+| Target | Measure |
+| --- | --- |
+| 10 projects built through Corven's MCP server | Public repositories or hackathon entries, listed in this repository |
+| 20 testnet contracts from accounts outside the team | Testnet deploys on the impact page, each linked to the explorer |
+| 3 new templates | For example xUDT, Spore and Fiber UDT payment, each with `ckb-testtool` tests |
+
 As committed in the proposal, the public deployment will stay online for at least 30 days after this report.
 
 Jimleston, Corven IDE
