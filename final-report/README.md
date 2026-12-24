@@ -1,0 +1,305 @@
+# Corven IDE: Spark Program Final Report
+
+Prepared by Jimleston (lestonEth), Corven IDE, 24 December 2026, for the CKB Spark Program Committee.
+
+Corven delivered:
+
+- a live browser IDE for CKB;
+- Fiber tooling, both in the IDE and through an MCP server;
+- two Fiber starter templates;
+- a getting-started guide;
+- an in-person session in Thika.
+
+The Nairobi session was not held and the surveys were not run. Spending was $195 of the $199 received.
+
+![Corven home page](screenshots/home-page.png)
+
+## 1. System as delivered
+
+| Component | Implementation |
+| --- | --- |
+| Workspace runtime | One isolated container per workspace, with CPU, memory and process limits and all Linux capabilities dropped |
+| Toolchain | Rust 1.96 and Clang/LLVM 18, targeting `riscv64imac-unknown-none-elf` |
+| Project templates | Five, pre-built in the runtime image: Hello world, Fungible token (sUDT), Time lock, Fiber: first payment, Fiber: multi-hop payment |
+| Chain | A private CKB devnet per workspace (offckb), with wallet-signed testnet deployment |
+| Debugging | ckb-debugger: transaction replay, exit codes and cycle counts |
+| Deployment | Devnet and testnet, with optional Type ID so upgrades keep the same code hash |
+| Fiber | 2–6 FNN nodes per workspace on the devnet, versions 0.9.0, 0.10.1 and 0.11.0-rc2, with a Fiber panel in the IDE |
+| AI access | MCP server with 36 tools: files, build, test, debug, deploy, Fiber and web previews |
+| Access | Guest sessions and CKB wallets including JoyID. Google sign-in is built but not yet enabled on the public deployment. |
+
+Each workspace uses about 3 GB of memory. That figure sets how many people one server can support.
+
+## 2. Technical deliverables
+
+| # | Deliverable | Status | Evidence and gaps |
+| --- | --- | --- | --- |
+| 1 | Fiber playground | Delivered | The IDE's Fiber panel starts nodes, opens channels, creates invoices and pays them. The same flows, plus multi-hop and UDT payments, work through the MCP server. See [Fiber in the IDE](#fiber-in-the-ide). |
+| 2 | Two to three Fiber starter templates | Delivered, 24 December | "Fiber: first payment" and "Fiber: multi-hop payment", available in the New Workspace form. Tested on the public deployment; results below. |
+| 3 | Getting-started guide, at least 1,000 words | Delivered, 24 December | [docs/getting-started.md](https://github.com/Corven-ide/corven-frontend/blob/main/docs/getting-started.md), about 1,500 words: from sign-in to build, test, devnet and testnet deploys, a Fiber payment, previews and MCP. [CONFIRM: corven-frontend made public] |
+| 4 | Open-source repository | Delivered [CONFIRM] | The MCP plugin is public under MIT. The frontend has an MIT licence (commit `02760b5`). [CONFIRM: corven-frontend made public] |
+| 5 | Stable public deployment | Partial | Live at corvanide.space; known issues below. Load test of 15–20 workspaces: [FILL: result, or "not run"] |
+| 6 | Three community sessions | Partial | Two of three held: Kisumu (remote) and Thika (in person). |
+| 7 | User testing report | Partial | The Thika report and raw data are published in this repository. No survey data exists. |
+| 8 | Demo video, 3–5 minutes | Partial | The Corven MCP video shows the MCP and Fiber workflow, not improvements after each session. [UPDATE if a new video is recorded] |
+| 9 | Final completion report | Delivered | This report. |
+
+Every change to Corven is dated in the public [release notes](https://github.com/Corven-ide/release-notes/blob/main/CHANGELOG.md). The entries for 18 and 24 December cover the public previews, the Fiber panel, the Fiber templates, the guide and the Build and Run Tests fixes.
+
+### Fiber in the IDE
+
+The Fiber panel opens from the lightning icon in the activity bar. You choose the FNN version and the node count, then start the nodes. You can then open a channel between any two nodes, create an invoice on one node and pay it from another. Channel balances refresh as you go.
+
+![Fiber panel with running nodes and a channel](screenshots/ide-fiber-panel.png)
+
+### Fiber starter templates
+
+![New Workspace form listing the five templates](screenshots/new-workspace-templates.png)
+
+Each Fiber template puts a `fiber/` folder in the project. It contains a script and `fiber/lib.sh`, a set of helpers (`rpc`, `open_channel`, `invoice`, `pay`) that call the nodes' JSON-RPC with `curl`.
+
+| Template | Script | What it does |
+| --- | --- | --- |
+| Fiber: first payment | `bash fiber/pay.sh` | Opens a 500 CKB channel from node 1 to node 2, creates a 10 CKB invoice on node 2 and pays it from node 1 |
+| Fiber: multi-hop payment | `bash fiber/multihop.sh` | Opens channels 1 → 2 and 2 → 3, then pays node 3 from node 1; node 2 earns a routing fee |
+
+### Fiber performance
+
+These figures come from the MCP demo of 7 December, on a private devnet with test invoices.
+
+| Operation | Result |
+| --- | --- |
+| Workspace start | 9 s |
+| Two Fiber nodes running | 20 s |
+| 500 CKB channel ready | 39 s |
+| Payment | About 0.5 s each, over 3 payments |
+| Contract tests | 6 passed |
+
+Routing cost 0.1% per intermediate hop in two separate tests:
+
+- 50 CKB sent over 1 → 2 → 3 → 4 cost 0.10005 CKB.
+- On 24 December, `fiber/multihop.sh` sent 50 CKB over 1 → 2 → 3 and paid node 2 a fee of 0.05 CKB.
+
+The proposal named FNN 0.9.1. The delivered versions are 0.9.0, 0.10.1 and 0.11.0-rc2.
+
+### Live verification, 24 December 2026
+
+A new workspace, created from the "Fiber: first payment" template on the public deployment, was taken through each step. The Build and Run Tests button fixes were deployed the same day.
+
+| Step | Result |
+| --- | --- |
+| Workspace from the Fiber template | Pass: `fiber/pay.sh`, `fiber/lib.sh` and README present; contract already built |
+| Build | Pass, 1.5 s (the template's build output is reused) |
+| Run tests | Pass, `test_hello_world` ok |
+| Start Fiber, 2 nodes, FNN 0.9.0 | Pass |
+| `bash fiber/pay.sh` | Pass: 500 CKB channel ready, 10 CKB invoice paid. Balances afterwards were 391 / 10 CKB; about 99 CKB stays locked on chain as the channel's reserve. |
+| Build button, default settings | Pass: "Build succeeded" in 810 ms, run in `ckb-rust-script` |
+| Run Tests button, default settings | Pass: 1 passed, 0 failed (`tests::test_hello_world`) |
+| Fiber panel: start 2 nodes, open a 500 CKB channel, create and pay a 10 CKB invoice | Pass: "Channel ready", then "Paid". Both nodes show 391 / 10 CKB. |
+| Assistant panel | Unavailable: no API key configured [UPDATE when fixed] |
+
+The button and panel steps were run in the browser from a guest session, the same no-sign-up path workshop participants use. That guest's records are flagged as sample data, and the totals in section 3 were read before it was created.
+
+![Build button: Build succeeded](screenshots/ide-build.png)
+
+![Run Tests button: 1 passed, 0 failed](screenshots/ide-tests.png)
+
+An earlier run the same morning, from a guest workspace on the default template, gave these results:
+
+| Step | Result |
+| --- | --- |
+| Guest session without sign-up | Pass |
+| Workspace creation and terminal | Pass |
+| Devnet start | Pass |
+| `make build` in the terminal | Pass, 1.80 s |
+| `make test` in the terminal | Pass, `test_hello_world` ok |
+| Devnet deploy of hello-world | Pass, 21,574 CKB capacity from a test account |
+
+### Known issues
+
+| Issue | Cause | Status |
+| --- | --- | --- |
+| Build button failed with "OCI runtime exec failed: chdir to cwd" | Container stream headers were not stripped from the detected project path | Fixed 24 December |
+| Run Tests button reported "No rule to make target 'test'" | `make test` ran in `/workspace` instead of the project folder | Fixed 24 December |
+| The C Native option in New Workspace always failed | It sent a template that did not exist | Fixed 24 December: the form now lists the real templates |
+| Shared build cache not running | The cache container could not write to its volume, so first test builds compile everything (1 min 22 s in the run above) | Fix written, deployment pending [UPDATE when deployed] |
+| Assistant panel unavailable | API key missing from the production environment | Open [UPDATE when fixed] |
+| Only one workspace can run at a time | The production server is set to `HOST_MAX_WORKSPACES=1`. Each workspace reserves 2 GB for the runtime and 1 GB for its CKB node, and the server has about 7.6 GB. A second user gets "All workspace servers are at capacity". | Open: a workshop needs a larger server or more hosts [UPDATE] |
+| Startup screen can stay on "Starting workspace" | After "Try again", the screen did not move on when the workspace was running; reloading the page opened the IDE | Open |
+| Google sign-in not enabled | Built in October, but no Google client ID is configured on the public deployment | Open [UPDATE when enabled] |
+| Wallet does not connect in the installed app | Under investigation | Open [CONFIRM] |
+| JoyID rejected sign-in | A 32-byte hex nonce looked like a CKB transaction hash. It is now 16 bytes, base64url. | Fixed 14 December |
+
+### How to verify
+
+**CKB workflow**
+
+1. Open corvanide.space, choose **Open IDE**, then **New workspace**, and pick a template.
+2. Choose **Build**, then **Tests**, in the activity bar. Or run `make build && make test` in the terminal.
+3. Open the **Devnet** panel and choose **Start**.
+4. Open the **Deploy** panel, select **Devnet**, then choose **Deploy to Devnet**.
+
+**Fiber workflow in the IDE**
+
+1. Create a workspace from **Fiber: first payment**.
+2. Open the **Fiber** panel and choose **Start Fiber**.
+3. In the terminal, run `bash fiber/pay.sh`. Or use the panel's Open channel, Create invoice and Pay forms.
+
+**Fiber workflow through MCP**
+
+1. Sign in and create a token at **Settings → MCP & Access Tokens**.
+2. In Claude Code, run `/plugin marketplace add Corven-ide/corven-claude-plugin`, then `/plugin install corven@corven`.
+3. Paste the token when asked, then run `/reload-plugins`.
+4. Ask: "Start Fiber with 3 nodes in a line and send a multi-hop payment from node 1 to node 3."
+
+## 3. Platform usage
+
+The [public impact page](https://corvanide.space/impact) showed these totals on 24 December 2026. They cover the whole platform, not only the sessions, and include my own testing.
+
+| Metric | Accounts | Activity |
+| --- | --- | --- |
+| Accounts | 87 | 82 guest, 5 signed in |
+| Workspaces | — | 99 created |
+| Builds | 48, of which 45 succeeded | 151 runs |
+| Tests | 25, of which 18 passed | 40 runs |
+| Devnet deployments | 2 | 5 deploys |
+| Testnet deployments | 2 | 5 deploys |
+
+![Public impact page, 24 December 2026](screenshots/impact-page.png)
+
+### Use outside the sessions: hackathon
+
+Developers in the CKB community contacted me to learn how the Corven MCP server works, and then used it during the [FILL: hackathon name, date] hackathon. [FILL: number of teams or developers, and project names or links, if they agree to be named]
+
+This use came from the community, without a session, and suggests the MCP route works for developers who already use AI coding tools.
+
+## 4. Community sessions
+
+| Session | Format | Outcome |
+| --- | --- | --- |
+| Kisumu, October 2026 | Remote, one hour | Held as a demo. Attendance: [FILL: number, or "not recorded"] |
+| Thika, 19 November 2026 | In person, one hour, MKU Innovation Hub | Held, with 38 attendees |
+| Nairobi, planned for 4 December 2026 | In person, University of Nairobi | Not held |
+
+### Kisumu
+
+Participants asked for:
+
+- social login;
+- wallet connection in the installed app;
+- a working built-in browser;
+- a first-time tutorial;
+- video guides;
+- open-source access.
+
+Google sign-in was built in October but is not yet enabled on corvanide.space [CONFIRM: enable before submitting, or keep this wording]. The getting-started guide (24 December) covers the tutorial request. Evidence: photos and video.
+
+### Thika
+
+The platform recorded this activity on the day of the session. The raw data is in [2026-11-19-thika](../2026-11-19-thika/).
+
+| Step | Participants | Share of previous step |
+| --- | --- | --- |
+| Used Corven | 25 | 66% of 38 attendees |
+| Built successfully | 22 | 88% |
+| Ran tests | 12 | 55% |
+| Passed tests | 9 | 75% |
+| Deployed | 0 | 0% |
+
+There were 52 build runs: 40 succeeded and 12 failed, a 23% failure rate. Everyone who built had at least one successful build. Fiber was a presentation only.
+
+**Limits of this data**
+
+- Rows were selected by date, because event labels did not exist until 4 December. They run from 13:00 to 18:05 local time.
+- The session was announced for 16:00 to 19:00, and 16 of the 24 guest accounts were created before 16:00. [EXPLAIN: actual start time, or who these users were]
+- From 16:00 onwards, 9 participants built successfully and 8 passed tests.
+- One of the 25 is a signed-in account that built nothing. [CONFIRM: organiser account?]
+
+Evidence: raw data, video and photos.
+
+### Nairobi
+
+The session was cancelled at the last minute. Funding had not been allocated in time, following the confusion I caused over the event date. My 4 December post saying the event was ongoing was incorrect, and I apologise to the committee for it.
+
+The impact page shows 13 guest workspaces created on 4 December. These are not Nairobi session results. [EXPLAIN: what this activity was]
+
+### Results against targets
+
+| Target | Result |
+| --- | --- |
+| More than 40 participants in total | 38 in Thika, plus Kisumu [FILL] |
+| 70% complete Lab A, deployment and debugging | Not met: 0 deployments |
+| 50% complete Lab B, Fiber | Not met: demonstration only. Fiber can now be done hands-on with the IDE panel and the templates. |
+| 80% submit the post-session survey | Not met: no surveys run |
+
+The missing surveys were my oversight. Contact details were not collected, so the surveys cannot be run afterwards.
+
+## 5. Budget
+
+The project received 170,377 CKB, worth $199 at the approved rate, and spent $195. The remaining $321 of the $520 grant has not been paid.
+
+### Funds received
+
+| Payment | CKB | Approved value |
+| --- | --- | --- |
+| First installment, 20% | 89,041 | $104 |
+| Second installment | 55,651 | $65 |
+| Thika top-up | 25,685 | $30 |
+| **Total** | **170,377** | **$199** |
+
+### Actual spending
+
+| Budget line | Approved | Actual |
+| --- | --- | --- |
+| Cloud hosting ($220) and infrastructure ($140) | $360 | $100 [FILL: split from invoices] |
+| Kisumu session | $0 | $0 |
+| Thika: Nairobi–Thika round trip | $40 | $40 |
+| Thika: local transfers | $5 | $5 |
+| Thika: participant mobile data | $30 | $30 |
+| Thika: printed guides | $20 | $20 |
+| Nairobi session | $65 | $0, no CKB used |
+| **Total** | **$520** | **$195** |
+
+The $4 difference between funds received and spent is unspent. Receipts: [FILL: link, or "not available"]
+
+### Balance expected to complete the grant
+
+The balance of the approved grant is $321, or about 274,830 CKB at the rate used for the earlier payments.
+
+| Budget line | Approved | Received | Balance |
+| --- | --- | --- | --- |
+| Cloud hosting and infrastructure | $360 | $104 | $256 |
+| Thika session | $95 | $95 | $0 |
+| Nairobi session | $65 | $0 | $65 |
+| **Total** | **$520** | **$199** | **$321** |
+
+I ask the committee to release the $256 hosting and infrastructure balance once this report passes review.
+
+The $65 Nairobi line was not spent because the session did not take place. I leave it to the committee's judgement. It could be released in recognition of the work on Corven over the past few months, including the Fiber panel, templates and guide delivered after the sessions. Otherwise it would apply if the session is rescheduled, held and accepted.
+
+## 6. What was learned
+
+| Finding | Evidence | Change |
+| --- | --- | --- |
+| Guest access removes the sign-in barrier | 24 of the 25 Thika users were guests | Keep guest mode as the default for every session |
+| Deployment has to come earlier | 22 people built, 0 deployed | Teach devnet deployment straight after the first build, as it needs no wallet |
+| Testing loses almost half of builders | 22 built, 12 ran tests, 3 of those 12 failed | Add a test step with the expected output to the exercise sheet |
+| Build errors are common but recoverable | 12 of 52 builds failed, and every builder had a success | Provide a one-page guide to common compiler errors |
+| Memory limits session size | At 3 GB each, 38 workspaces need about 114 GB. The planned load test of 15–20 covers only 45–60 GB, and the current server runs one workspace at a time. | Load-test at expected attendance before each event, and size hosts for it |
+| The default path needs automatic checks | Build and Run Tests both failed in a new workspace on 24 December, before that day's fix | Run create, build, test and deploy automatically after every release |
+| Data must be labelled at the source | Thika activity could only be selected by date | Use the event sign-up links (`?cohort=<event>`), live since 4 December |
+| Fiber needs hands-on time | One hour allowed only a presentation | Run Fiber as its own session, using the Fiber panel and templates delivered on 24 December |
+| Surveys fail as a separate step | Neither planned survey was run in Thika | Put the first survey in sign-up and the second before closing |
+
+## 7. Next steps
+
+1. Raise workspace capacity before the next session: a larger server or more hosts, then a load test.
+2. Deploy the build cache fix, so first builds and tests use the shared cache.
+3. Configure the assistant's API key and Google sign-in on production.
+4. Resolve wallet connection in the installed app.
+5. Add automatic create, build, test and deploy checks after every release.
+6. Run a hands-on Fiber session using the new panel and templates.
+
+As committed in the proposal, the public deployment will stay online for at least 30 days after this report.
+
+Jimleston, Corven IDE

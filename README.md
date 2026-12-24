@@ -6,5 +6,6 @@ Discussion: [Spark Program thread](https://talk.nervos.org/t/spark-program-propo
 | Event | Date | Report |
 |---|---|---|
 | Thika community session, MKU Innovation Hub | 19 Nov 2026 | [2026-11-19-thika](2026-11-19-thika/) |
+| Spark Program final report | 24 Dec 2026 | [final-report](final-report/) |
 
 Each folder has a `README.md` (what happened, where the data comes from, results, takeaways) and an `events.csv` with one row per action. People and workspaces are labelled anonymously; the data has no names, emails, wallet addresses or code.
