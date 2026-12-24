@@ -38,7 +38,7 @@ Each workspace uses about 3 GB of memory. That figure sets how many people one s
 | 2 | Two to three Fiber starter templates | Delivered, 24 December | "Fiber: first payment" and "Fiber: multi-hop payment", available in the New Workspace form. Tested on the public deployment; results below. |
 | 3 | Getting-started guide, at least 1,000 words | Delivered, 24 December | [docs/getting-started.md](https://github.com/Corven-ide/corven-frontend/blob/main/docs/getting-started.md), about 1,500 words: from sign-in to build, test, devnet and testnet deploys, a Fiber payment, previews and MCP. [CONFIRM: corven-frontend made public] |
 | 4 | Open-source repository | Delivered [CONFIRM] | The MCP plugin is public under MIT. The frontend has an MIT licence (commit `02760b5`). [CONFIRM: corven-frontend made public] |
-| 5 | Stable public deployment | Partial | Live at corvanide.space; known issues below. Load test of 15–20 workspaces: [FILL: result, or "not run"] |
+| 5 | Stable public deployment | Partial | Live at corvanide.space; known issues below. Load test of 15–20 workspaces: not run, because production currently runs one workspace at a time (see known issues). |
 | 6 | Three community sessions | Partial | Two of three held: Kisumu (remote) and Thika (in person). |
 | 7 | User testing report | Partial | The Thika report and raw data are published in this repository. No survey data exists. |
 | 8 | Demo video, 3–5 minutes | Partial | The Corven MCP video shows the MCP and Fiber workflow, not improvements after each session. |
