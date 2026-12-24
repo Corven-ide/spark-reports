@@ -41,7 +41,7 @@ Each workspace uses about 3 GB of memory. That figure sets how many people one s
 | 5 | Stable public deployment | Partial | Live at corvanide.space; known issues below. Load test of 15–20 workspaces: [FILL: result, or "not run"] |
 | 6 | Three community sessions | Partial | Two of three held: Kisumu (remote) and Thika (in person). |
 | 7 | User testing report | Partial | The Thika report and raw data are published in this repository. No survey data exists. |
-| 8 | Demo video, 3–5 minutes | Partial | The Corven MCP video shows the MCP and Fiber workflow, not improvements after each session. [UPDATE if a new video is recorded] |
+| 8 | Demo video, 3–5 minutes | Partial | The Corven MCP video shows the MCP and Fiber workflow, not improvements after each session. |
 | 9 | Final completion report | Delivered | This report. |
 
 Every change to Corven is dated in the public [release notes](https://github.com/Corven-ide/release-notes/blob/main/CHANGELOG.md). The entries for 18 and 24 December cover the public previews, the Fiber panel, the Fiber templates, the guide and the Build and Run Tests fixes.
@@ -96,7 +96,7 @@ A new workspace, created from the "Fiber: first payment" template on the public 
 | Build button, default settings | Pass: "Build succeeded" in 810 ms, run in `ckb-rust-script` |
 | Run Tests button, default settings | Pass: 1 passed, 0 failed (`tests::test_hello_world`) |
 | Fiber panel: start 2 nodes, open a 500 CKB channel, create and pay a 10 CKB invoice | Pass: "Channel ready", then "Paid". Both nodes show 391 / 10 CKB. |
-| Assistant panel | Unavailable: no API key configured [UPDATE when fixed] |
+| Assistant panel | Unavailable: no API key configured |
 
 The button and panel steps were run in the browser from a guest session, the same no-sign-up path workshop participants use. That guest's records are flagged as sample data, and the totals in section 3 were read before it was created.
 
@@ -122,12 +122,12 @@ An earlier run the same morning, from a guest workspace on the default template,
 | Build button failed with "OCI runtime exec failed: chdir to cwd" | Container stream headers were not stripped from the detected project path | Fixed 24 December |
 | Run Tests button reported "No rule to make target 'test'" | `make test` ran in `/workspace` instead of the project folder | Fixed 24 December |
 | The C Native option in New Workspace always failed | It sent a template that did not exist | Fixed 24 December: the form now lists the real templates |
-| Shared build cache not running | The cache container could not write to its volume, so first test builds compile everything (1 min 22 s in the run above) | Fix written, deployment pending [UPDATE when deployed] |
-| Assistant panel unavailable | API key missing from the production environment | Open [UPDATE when fixed] |
-| Only one workspace can run at a time | The production server is set to `HOST_MAX_WORKSPACES=1`. Each workspace reserves 2 GB for the runtime and 1 GB for its CKB node, and the server has about 7.6 GB. A second user gets "All workspace servers are at capacity". | Open: a workshop needs a larger server or more hosts [UPDATE] |
+| Shared build cache not running | The cache container could not write to its volume, so first test builds compile everything (1 min 22 s in the run above) | Fix written, deployment pending |
+| Assistant panel unavailable | API key missing from the production environment | Open |
+| Only one workspace can run at a time | The production server is set to `HOST_MAX_WORKSPACES=1`. Each workspace reserves 2 GB for the runtime and 1 GB for its CKB node, and the server has about 7.6 GB. A second user gets "All workspace servers are at capacity". | Open: a workshop needs a larger server or more hosts |
 | Startup screen can stay on "Starting workspace" | After "Try again", the screen did not move on when the workspace was running; reloading the page opened the IDE | Open |
-| Google sign-in not enabled | Built in October, but no Google client ID is configured on the public deployment | Open [UPDATE when enabled] |
-| Wallet does not connect in the installed app | Under investigation | Open [CONFIRM] |
+| Google sign-in not enabled | Built in October, but no Google client ID is configured on the public deployment | Open |
+| Wallet does not connect in the installed app | Under investigation | Open |
 | JoyID rejected sign-in | A 32-byte hex nonce looked like a CKB transaction hash. It is now 16 bytes, base64url. | Fixed 14 December |
 
 ### How to verify
@@ -192,7 +192,7 @@ Participants asked for:
 - video guides;
 - open-source access.
 
-Google sign-in was built in October but is not yet enabled on corvanide.space [CONFIRM: enable before submitting, or keep this wording]. The getting-started guide (24 December) covers the tutorial request. Evidence: photos and video.
+Google sign-in was built in October but is not yet enabled on corvanide.space. The getting-started guide (24 December) covers the tutorial request. Evidence: photos and video.
 
 ### Thika
 
